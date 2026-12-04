@@ -1,9 +1,9 @@
-%% Encryption at rest with customer-managed keys, all kept in the exposure's platform Key Vault. Per cluster: a KMS key
+%% Encryption at rest with customer-managed keys, all kept in the environment's platform Key Vault. Per cluster: a KMS key
 %% for the Secrets in etcd (KMS data encryption, the vault reached as a trusted service) and a disk key for the OS disks
 %% of all its nodes (AKS allows one disk encryption set per cluster, not per node pool). Stateful cluster: also one key
 %% per isolation zone for its volumes.
 flowchart LR
-    subgraph KV["Platform Key Vault of the exposure<br/>public access disabled, trusted services bypass, purge protection, delete lock"]
+    subgraph KV["Platform Key Vault of the environment<br/>public access disabled, trusted services bypass, purge protection, delete lock"]
         ksl["Per cell<br/>key-&lt;cell&gt;-kms · key-&lt;cell&gt;-disk"]
         ksf["Stateful cluster<br/>key-sf-kms · key-sf-disk<br/>key-sf-pv-&lt;zone&gt;, one per isolation zone"]
         certs["cert-&lt;zone&gt;-… (section 4.1)"]
