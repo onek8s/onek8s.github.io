@@ -16,8 +16,8 @@
         <mxCell id="n-hub" value="Hub VNet · Azure Firewall Premium&#10;DNS proxy · SNAT · IP group per zone (node +&#10;pod slots)" style="rounded=0;fillColor=#ede7f6;strokeColor=#5e35b1;fontColor=#000;fontFamily=Arial;fontSize=16;html=0;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="206.4" y="1021.6" width="373.1" height="73.2" as="geometry" />
         </mxCell>
-        <mxCell id="n-shared" value="Environment network · snet-shared-pe&#10;private endpoints: Key Vaults, registry, IaC state" style="rounded=0;fillColor=#ede7f6;strokeColor=#5e35b1;fontColor=#000;fontFamily=Arial;fontSize=16;html=0;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="203.3" y="1130.8" width="379.2" height="55.6" as="geometry" />
+        <mxCell id="n-shared" value="Environment network · private endpoints&#10;snet-&lt;zone&gt;-pe: the zone's Key Vault and storage&#10;snet-shared-pe: platform vault, registry, IaC state" style="rounded=0;fillColor=#ede7f6;strokeColor=#5e35b1;fontColor=#000;fontFamily=Arial;fontSize=16;html=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="195.8" y="1130.8" width="394.2" height="73.2" as="geometry" />
         </mxCell>
         <mxCell id="n-s0" value="Slot 0 · system&#10;snet-system 10.100.0.0/24: system pool, zone&#10;gateways, ESO, API server endpoint&#10;snet-system-pods 100.64.0.0/20" style="rounded=0;fillColor=#eceff1;strokeColor=#455a64;fontColor=#000;fontFamily=Arial;fontSize=16;html=0;whiteSpace=wrap;" vertex="1" parent="n-VNET">
           <mxGeometry x="140.6" y="34.5" width="366.5" height="90.8" as="geometry" />

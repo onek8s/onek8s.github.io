@@ -16,7 +16,7 @@ flowchart TB
         s0 ~~~ s1 ~~~ s2 ~~~ s3 ~~~ sf ~~~ s15
     end
     hub["Hub VNet · Azure Firewall Premium<br/>DNS proxy · SNAT · IP group per zone (node + pod slots)"]
-    shared["Environment network · snet-shared-pe<br/>private endpoints: Key Vaults, registry, IaC state"]
+    shared["Environment network · private endpoints<br/>snet-&lt;zone&gt;-pe: the zone's Key Vault and storage<br/>snet-shared-pe: platform vault, registry, IaC state"]
 
     rt -.-> VNET
     nsg -.-> VNET

@@ -73,7 +73,7 @@ page's requirements line, no link into `archive/`).
   order with headless Chrome (Pages workflow; `Check` attaches them as `onek8s-design-pdf`). The build fails on a link
   without a target, so keep links relative (`x.md#heading`) and fix every link to a renamed heading. Pictures in a PDF
   must stay readable at page width: at most about 1 200 px wide (`CONTRIBUTING.md`).
-- **Exposure at zone level only** (v5.3, 2026-12-04, the user): internal and external are separate isolation zones
+- **Exposure at zone level only** (v5.4, 2026-12-04, the user): internal and external are separate isolation zones
   (`int-*`, `ext-*`) in the same subscription (`sub-aks-<env>`), hub Firewall and clusters (`aks-<env>-stateless-az<N>`);
   the Firewall's parent policy denies an external zone the corporate network and the internal zones, and an external
   zone's node pools carry an `e` in front of the country (`ese1`). R1 and R19 were changed with it (human-owned).
@@ -96,7 +96,7 @@ page's requirements line, no link into `archive/`).
 (The D-numbers below are those of the archived decision log, `archive/7.2-decisions.md`; the design itself cites none.)
 One cell network: Azure CNI Pod Subnet with dynamic IP allocation and Cilium (D74) - nodes and internal load
 balancers in `/24` slots of `address_space` (slot 0 the system pool, a slot per zone index), pods in
-`pod_address_space`, a `/16` of 100.64.0.0/10 with a `/20` per slot. The hub Firewall (one per exposure in v4, D53; one since v5.3) sees the
+`pod_address_space`, a `/16` of 100.64.0.0/10 with a `/20` per slot. The hub Firewall (one per exposure in v4, D53; one since v5.4) sees the
 pods' own addresses and decides egress per application rule file in every cell; ACNS (FQDN filtering, Hubble, eBPF
 host routing) is not used (D61, D80). Zone-to-zone traffic goes through the hub Firewall (D73). Zone
 nodes are classic node pools with the cluster autoscaler - `<zone>`, `<zone>spot`, `<zone>arm`, `<zone>armspot`, from
