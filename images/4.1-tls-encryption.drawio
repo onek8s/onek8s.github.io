@@ -19,7 +19,7 @@
         <mxCell id="n-le" value="Let's Encrypt (ACME, DNS-01)&#10;the _acme-challenge TXT records go into a public&#10;validation zone,&#10;nothing else is public" style="rounded=0;fillColor=#eceff1;strokeColor=#455a64;fontColor=#000;fontFamily=Arial;fontSize=16;html=0;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="384.1" y="202.6" width="392.5" height="90.8" as="geometry" />
         </mxCell>
-        <mxCell id="n-kv" value="Platform Key Vault of the exposure&#10;one wildcard certificate per isolation zone,&#10;e.g. *.int-fi.&lt;env&gt;.example.com" style="rounded=0;fillColor=#eceff1;strokeColor=#455a64;fontColor=#000;fontFamily=Arial;fontSize=16;html=0;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="n-kv" value="Platform Key Vault of the environment&#10;one wildcard certificate per isolation zone,&#10;e.g. *.int-fi.&lt;env&gt;.example.com" style="rounded=0;fillColor=#eceff1;strokeColor=#455a64;fontColor=#000;fontFamily=Arial;fontSize=16;html=0;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="17.0" y="211.4" width="337.1" height="73.2" as="geometry" />
         </mxCell>
         <mxCell id="n-paas" value="Azure PaaS private endpoint&#10;TLS enforced" style="rounded=0;fillColor=#eceff1;strokeColor=#455a64;fontColor=#000;fontFamily=Arial;fontSize=16;html=0;whiteSpace=wrap;" vertex="1" parent="1">

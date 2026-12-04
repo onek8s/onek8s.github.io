@@ -1,6 +1,6 @@
-%% Cluster topology of ONE environment and ONE exposure (dev, acc and prd are identical; the internal and the
-%% external exposure are the same picture, each in its own subscription - D52): zonal stateless clusters in the
-%% frontend network, an optional zone-redundant stateful cluster in the backend network next to the Azure PaaS services.
+%% Cluster topology of ONE environment (dev, acc and prd are identical; internal and external workloads are separate
+%% isolation zones in the same clusters): zonal stateless clusters in the frontend network, an optional zone-redundant
+%% stateful cluster in the backend network next to the Azure PaaS services.
 flowchart TB
     internet(("Internet"))
     corp["Corporate network<br/>(via the hub Firewall)"]
@@ -10,18 +10,18 @@ flowchart TB
         agw_in["Hub Private DNS · internal zones<br/>&lt;app&gt;.int-fi.&lt;env&gt;.example.com → the zone gateway of its <b>home cell</b><br/>records kept by ExternalDNS in the cells, moved by the migration workflow"]
     end
 
-    subgraph FRONT["Frontend network of the exposure's subscription: stateless clusters, one per availability zone"]
+    subgraph FRONT["Frontend network of the environment's subscription: stateless clusters, one per availability zone"]
         direction TB
-        sl1["<b>aks-&lt;env&gt;-&lt;x&gt;-sl-az1</b><br/>own VNet (VNet encryption) · all nodes in AZ 1<br/>the exposure's zones: int-fi, int-se or ext-fi, ext-se<br/>Azure CNI Pod Subnet · Gateway API, HTTPS only<br/>≥ 2 replicas per app · HPA / KEDA · cluster autoscaler"]
-        sl2["<b>aks-&lt;env&gt;-&lt;x&gt;-sl-az2</b><br/>own VNet · all nodes in AZ 2<br/>identical apps and configuration"]
-        sl3["<b>aks-&lt;env&gt;-&lt;x&gt;-sl-az3</b> (optional)<br/>all nodes in AZ 3"]
+        sl1["<b>aks-&lt;env&gt;-sl-az1</b><br/>own VNet (VNet encryption) · all nodes in AZ 1<br/>every zone: int-fi, int-se, ext-fi, ext-se<br/>Azure CNI Pod Subnet · Gateway API, HTTPS only<br/>≥ 2 replicas per app · HPA / KEDA · cluster autoscaler"]
+        sl2["<b>aks-&lt;env&gt;-sl-az2</b><br/>own VNet · all nodes in AZ 2<br/>identical apps and configuration"]
+        sl3["<b>aks-&lt;env&gt;-sl-az3</b> (optional)<br/>all nodes in AZ 3"]
     end
 
-    fw["Hub: Azure Firewall Premium<br/>Internet egress allow-list (frontend only) + east-west inspection"]
+    fw["Hub: Azure Firewall Premium<br/>Internet egress allow-list (frontend only) + east-west inspection<br/>external zones ✗ corporate network, internal zones"]
 
     subgraph BACK["Backend network: no Internet route in either direction"]
-        sf["<b>aks-&lt;env&gt;-&lt;x&gt;-sf</b> (optional, the last option,<br/>built with the first approved exception)<br/>own VNet · AKS LTS · Premium tier · the exposure's zones<br/>fixed-size node pools in AZ 1, 2, 3 (no autoscaling)<br/>network isolated (outbound type none) · Azure CNI (VNet)<br/>no Gateway API, no Ingress:<br/>internal LB Services, TLS by the application"]
-        paas["Azure PaaS: the first choice for data, private endpoints only<br/>Azure SQL / PostgreSQL (zone-redundant)<br/>Storage (ZRS) · Service Bus · Event Hubs · Cosmos DB<br/>ACR Premium (zone-redundant), one per exposure<br/>Key Vault per isolation zone (app secrets)<br/>+ the exposure's platform Key Vault (certificates, keys)"]
+        sf["<b>aks-&lt;env&gt;-sf</b> (optional, the last option,<br/>built with the first approved exception)<br/>own VNet · AKS LTS · Premium tier · every zone<br/>fixed-size node pools in AZ 1, 2, 3 (no autoscaling)<br/>network isolated (outbound type none) · Azure CNI (VNet)<br/>no Gateway API, no Ingress:<br/>internal LB Services, TLS by the application"]
+        paas["Azure PaaS: the first choice for data, private endpoints only<br/>Azure SQL / PostgreSQL (zone-redundant)<br/>Storage (ZRS) · Service Bus · Event Hubs · Cosmos DB<br/>ACR Premium (zone-redundant)<br/>Key Vault per isolation zone (app secrets)<br/>+ the environment's platform Key Vault (certificates, keys)"]
     end
 
     blocked(("Internet"))

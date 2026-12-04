@@ -56,7 +56,7 @@ page's requirements line, no link into `archive/`).
 - **The environments are built from the design** (the user's rule), never the other way round: the pages describe
   the design, not the state of a lab or of the code. No "built today" against "target", no repository, file,
   workflow or variable names of the implementation, no lab cluster names or addresses (example names only, as
-  `aks-prd-int-stateless-az1`); what the implementation still lacks is tracked with the implementation, not here.
+  `aks-prd-stateless-az1`); what the implementation still lacks is tracked with the implementation, not here.
   A finding in an environment that changes the design is a design pull request first. The landing zone is out of
   scope: refer to Microsoft's documentation instead of explaining it here.
 - **Versions** (the user): the design is **v5.0 since 2026-11-26** (v4.0 since 2026-10-20). Every pull request that
@@ -73,6 +73,10 @@ page's requirements line, no link into `archive/`).
   order with headless Chrome (Pages workflow; `Check` attaches them as `onek8s-design-pdf`). The build fails on a link
   without a target, so keep links relative (`x.md#heading`) and fix every link to a renamed heading. Pictures in a PDF
   must stay readable at page width: at most about 1 200 px wide (`CONTRIBUTING.md`).
+- **Exposure at zone level only** (v5.4, 2026-12-04, the user): internal and external are separate isolation zones
+  (`int-*`, `ext-*`) in the same subscription (`sub-aks-<env>`), hub Firewall and clusters (`aks-<env>-stateless-az<N>`);
+  the Firewall's parent policy denies an external zone the corporate network and the internal zones, and an external
+  zone's node pools carry an `e` in front of the country (`ese1`). R1 and R19 were changed with it (human-owned).
 - **History**: v1 - the options v2.0 removed, the two-cell lab and the section renumberings of 2026-10-17 that older
   commits and issues cite - is in the `v1.15` tag; v2.0 still carried the lab's state and the implementation's names,
   removed in v2.1; v2.2 removed ACNS and its page 5.1 (5.2 and 5.3 became 5.1 and 5.2), kept in the `v2.1` tag;
@@ -92,7 +96,7 @@ page's requirements line, no link into `archive/`).
 (The D-numbers below are those of the archived decision log, `archive/7.2-decisions.md`; the design itself cites none.)
 One cell network: Azure CNI Pod Subnet with dynamic IP allocation and Cilium (D74) - nodes and internal load
 balancers in `/24` slots of `address_space` (slot 0 the system pool, a slot per zone index), pods in
-`pod_address_space`, a `/16` of 100.64.0.0/10 with a `/20` per slot. The hub Firewall (one per exposure, D53) sees the
+`pod_address_space`, a `/16` of 100.64.0.0/10 with a `/20` per slot. The hub Firewall (one per exposure in v4, D53; one since v5.4) sees the
 pods' own addresses and decides egress per application rule file in every cell; ACNS (FQDN filtering, Hubble, eBPF
 host routing) is not used (D61, D80). Zone-to-zone traffic goes through the hub Firewall (D73). Zone
 nodes are classic node pools with the cluster autoscaler - `<zone>`, `<zone>spot`, `<zone>arm`, `<zone>armspot`, from
